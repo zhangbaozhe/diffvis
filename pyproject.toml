@@ -1,0 +1,65 @@
+[build-system]
+requires = [
+  "setuptools>=69.0",
+  "wheel",
+  "cmake>=3.24",
+  "ninja>=1.11",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffvis"
+version = "0.1.0"
+requires-python = ">=3.12"
+authors = [{ name = "Baozhe Zhang", email = "email@baozhezhang.com" }]
+maintainers = [{ name = "Baozhe Zhang", email = "email@baozhezhang.com" }]
+description = "Bounded and smooth differentiable depth rendering for active visual robotics control"
+readme = "README.md"
+
+dependencies = [
+  "numpy",
+  "scipy",
+  "torch==2.10.0",
+  "warp-lang>=1.20.1",
+  "newton",
+  "omegaconf>=2.3.0",
+  "pyyaml",
+  "matplotlib",
+  "tqdm",
+  "imageio[ffmpeg]",
+  "tensorboard",
+  "rich>=14.3.1",
+]
+
+[dependency-groups]
+dev = [
+  "cmake>=3.24",
+  "ninja>=1.11",
+  "setuptools>=69.0",
+  "wheel",
+  "pytest>=9.0.3",
+  "ruff>=0.15.12",
+  "pre-commit",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+no-build-isolation-package = ["diffvis"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux'" }]
+newton = { git = "https://github.com/newton-physics/newton.git", rev = "28a6e0b202fc054046196e27ec6fdf83824fdaaf" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

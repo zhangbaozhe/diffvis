@@ -1,0 +1,42 @@
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-use-after-move,
+  cppcoreguidelines-narrowing-conversions,
+  google-build-using-namespace,
+  google-explicit-constructor,
+  google-global-names-in-headers,
+  google-readability-casting,
+  misc-definitions-in-headers,
+  modernize-use-nullptr,
+  modernize-use-override,
+  performance-*,
+  readability-identifier-naming,
+  readability-inconsistent-declaration-parameter-name
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*/src/diffvis/_cuda/cpp/.*'
+SystemHeaders: false
+FormatStyle: file
+
+CheckOptions:
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.EnumCase: CamelCase
+  readability-identifier-naming.TypeAliasCase: CamelCase
+  readability-identifier-naming.TypedefCase: CamelCase
+  readability-identifier-naming.TypeTemplateParameterCase: CamelCase
+  readability-identifier-naming.ValueTemplateParameterCase: CamelCase
+  readability-identifier-naming.ValueTemplateParameterIgnoredRegexp: '^(S|K|F[12]?|Q|P|D|Dim|C|N|H|W)$'
+  readability-identifier-naming.ValueTemplateParameterPrefix: k
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.LocalVariableCase: lower_case
+  readability-identifier-naming.PrivateMemberCase: lower_case
+  readability-identifier-naming.PrivateMemberSuffix: _
+  readability-identifier-naming.ClassConstantCase: CamelCase
+  readability-identifier-naming.ClassConstantIgnoredRegexp: '^(S|K|F[12]?|Q|P|D|Dim|C|N|H|W)$'
+  readability-identifier-naming.ClassConstantPrefix: k
+  readability-identifier-naming.EnumConstantCase: CamelCase
+  readability-identifier-naming.EnumConstantPrefix: k
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE

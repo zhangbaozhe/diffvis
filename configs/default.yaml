@@ -1,0 +1,27 @@
+seed: 0
+device: cuda
+
+renderer:
+  backend: esdf_cuda
+  mode: bounded_smooth
+  height: 64
+  width: 80
+  max_depth_m: 10.0
+  cone_tau0_m: 0.02
+  cone_c_px: 0.005
+  jump_sat_m: 1.0
+  pool_mode: avg
+  pool_stride: 4
+  khop_mode: one_hop
+  forward_sensor_noise: false
+
+physics:
+  solver: featherstone
+  update_mass_matrix_interval: 1
+  use_tile_gemm: true
+  dt: 0.0025
+  substeps: 4
+  contact_ke: 2000.0
+  contact_kd: 80.0
+  contact_kf: 200.0
+  contact_mu: 0.35
