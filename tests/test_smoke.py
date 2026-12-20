@@ -1,4 +1,4 @@
-"""End-to-end smoke tests for the ``diffvis`` repository bootstrap."""
+"""End-to-end smoke tests for the ``diffvis`` repository."""
 
 from __future__ import annotations
 
@@ -23,7 +23,9 @@ def test_package_layout_and_protocols() -> None:
     assert cfg.khop_mode == "one_hop"
 
     assert hasattr(renderers, "DepthRenderer")
+    assert hasattr(renderers, "EsdfDepthRenderer")
     assert hasattr(renderers, "BackwardPooler")
+    assert hasattr(renderers, "SpatialBackwardPooler")
     assert hasattr(renderers, "VisualEchoGate")
     assert hasattr(renderers, "NeuralVisionJacobian")
     assert hasattr(physics, "FeatherstoneContactConfig")
@@ -63,13 +65,9 @@ def test_warp_and_newton_import() -> None:
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA device required")
-def test_aot_cuda_extension_smoke() -> None:
-    """Verify AOT-compiled ``_diffvis_cuda`` loads and executes on GPU."""
+def test_aot_cuda_extension_loaded() -> None:
+    """Verify AOT-compiled ``_diffvis_cuda`` loads cleanly without smoke ops."""
     assert _cuda.is_available(), "Expected compiled _diffvis_cuda extension"
     info = _cuda.build_info()
     assert "cuda=" in info and "arch=" in info
-
-    x = torch.tensor([1.5, -2.0, 0.25, 4.0], device="cuda", dtype=torch.float32)
-    y = _cuda.smoke_add_one(x)
-    assert y.is_cuda
-    assert torch.equal(y, x + 1.0)
+    assert not hasattr(torch.ops.diffvis_cuda, "smoke_add_one")

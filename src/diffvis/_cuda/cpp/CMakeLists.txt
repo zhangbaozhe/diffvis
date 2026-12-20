@@ -97,7 +97,10 @@ endif()
 
 add_library(_diffvis_cuda MODULE
   torch_bindings.cpp
-  smoke_kernel.cu
+  perception/esdf_texture_bank.cu
+  perception/render_depth.cu
+  perception/render_depth_volumetric.cu
+  perception/esdf_query.cu
 )
 
 target_compile_definitions(_diffvis_cuda PRIVATE

@@ -1,5 +1,7 @@
-"""In-house ESDF-CUDA depth renderer backend (implemented in Phase 0)."""
+"""In-house ESDF-CUDA depth renderer backend."""
 
 from __future__ import annotations
 
-__all__: list[str] = []
+from .renderer import EsdfDepthRenderer
+
+__all__ = ["EsdfDepthRenderer"]
